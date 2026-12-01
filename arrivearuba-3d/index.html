@@ -156,18 +156,39 @@
     opacity: max(var(--aa-flash-white), var(--aa-portal-white, 0));
   }
 
-  /* ── Store entrance after the flash ─────────────────────────────────────── */
+  /* ── Store entrance after the flash ─────────────────────────────────────
+     One choreographed scene, played once the white has settled:
+       0 ms     the orange band draws open from the centre, like a horizon line
+       300 ms   its words rise in and the marquee starts moving
+       260 ms   section title
+       420 ms+  product cards, 90 ms apart
+     The band opens horizontally; everything else rises vertically. --handoff-delay
+     is set per element by the script below. */
+  [data-handoff-band] {
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path .8s cubic-bezier(.83,0,.17,1) var(--handoff-delay, 0s);
+  }
+  [data-handoff-band].is-handoff-in { clip-path: inset(0 0 0 0); }
+  [data-handoff-band] .ticker-track {
+    animation-play-state: paused;
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity .6s ease calc(var(--handoff-delay, 0s) + .3s), translate .7s cubic-bezier(.16,.84,.24,1) calc(var(--handoff-delay, 0s) + .3s);
+  }
+  [data-handoff-band].is-handoff-in .ticker-track { animation-play-state: running; opacity: 1; translate: 0 0; }
   [data-handoff-reveal] {
     opacity: 0;
     transform: translateY(42px) scale(.965);
     filter: blur(8px);
     transition:
-      opacity .9s ease calc(var(--reveal-delay, 0s) * 1.6),
-      transform 1.1s cubic-bezier(.16,.84,.24,1) calc(var(--reveal-delay, 0s) * 1.6),
-      filter .9s ease calc(var(--reveal-delay, 0s) * 1.6);
+      opacity .9s ease var(--handoff-delay, 0s),
+      transform 1.1s cubic-bezier(.16,.84,.24,1) var(--handoff-delay, 0s),
+      filter .9s ease var(--handoff-delay, 0s);
   }
   [data-handoff-reveal].is-handoff-in { opacity: 1; transform: none; filter: none; }
   @media (prefers-reduced-motion: reduce) {
+    [data-handoff-band] { clip-path: none; transition: none; }
+    [data-handoff-band] .ticker-track { animation-play-state: running; opacity: 1; translate: none; transition: none; }
     [data-handoff-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
   }
 </style>
@@ -188,33 +209,65 @@
       update();
     }
 
-    // Reveal the first store scenes once the flash has settled and they are on screen.
-    var items = Array.prototype.slice.call(document.querySelectorAll('[data-handoff-reveal]'));
-    if (!items.length) return;
+    // ── Store entrance scene ──
+    var band = document.querySelector('[data-handoff-band]');
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-handoff-reveal]'));
+    var scene = (band ? [band] : []).concat(reveals);
+    if (!scene.length) return;
+    var reveal = function (el, delayMs) {
+      el.style.setProperty('--handoff-delay', (delayMs / 1000).toFixed(2) + 's');
+      el.classList.add('is-handoff-in');
+    };
+    if (!('IntersectionObserver' in window)) { scene.forEach(function (el) { reveal(el, 0); }); return; }
+
+    // Timing of each element within the scene: band, title, then cards.
+    var cardIndex = 0;
+    var timing = scene.map(function (el) {
+      if (el === band) return 0;
+      if (el.classList.contains('product-card')) return 420 + 90 * cardIndex++;
+      return 260;
+    });
+
     var flashDone = function () {
       if (!hero) return true;
       if (hero.getAttribute('data-return-banner') === 'true') return true;
       var progress = Number(hero.style.getPropertyValue('--aa-progress') || 0);
       return progress >= 0.9 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
     };
-    var visible = new Set();
-    var flush = function () {
-      if (!flashDone()) return;
-      visible.forEach(function (el) { el.classList.add('is-handoff-in'); });
-      visible.clear();
+    var onScreen = function (el) {
+      var rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.94;
     };
-    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-handoff-in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
+
+    // Pieces still below the screen when the scene plays wait to be scrolled to,
+    // then enter in a short stagger of their own — never animate where no one sees it.
+    var late = new IntersectionObserver(function (entries) {
+      var step = 0;
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        visible.add(entry.target);
-        io.unobserve(entry.target);
+        reveal(entry.target, 90 * step++);
+        late.unobserve(entry.target);
       });
-      flush();
     }, { rootMargin: '0px 0px -6% 0px' });
-    items.forEach(function (el) { io.observe(el); });
-    window.addEventListener('scroll', flush, { passive: true });
-    if (hero) new MutationObserver(flush).observe(hero, { attributes: true, attributeFilter: ['style', 'data-return-banner'] });
+
+    var played = false;
+    var play = function () {
+      if (played || !flashDone()) return;
+      var anchor = band || scene[0];
+      if (!onScreen(anchor)) return;
+      played = true;
+      scene.forEach(function (el, i) {
+        if (onScreen(el)) reveal(el, timing[i]);
+        else late.observe(el);
+      });
+      window.removeEventListener('scroll', play);
+    };
+    window.addEventListener('scroll', play, { passive: true });
+    if (hero) {
+      var watcher = new MutationObserver(function () { play(); if (played) watcher.disconnect(); });
+      watcher.observe(hero, { attributes: true, attributeFilter: ['style', 'data-return-banner'] });
+    }
+    play();
   });
 </script>
     <script>
@@ -464,7 +517,7 @@
 </section>
 <div id="shop">
 <div id="shopify-section-template--166292815920__ticker" class="shopify-section">
-<section class="ticker" aria-label="Arrive Aruba highlights">
+<section class="ticker" data-handoff-band aria-label="Arrive Aruba highlights">
   <div class="ticker-track" style="animation-duration:28s">
     <span class="ticker-item" >The island stays with you &nbsp; ✦</span><span class="ticker-item" >The island stays with you &nbsp; ✦</span><span class="ticker-item" >Aruba resortwear &nbsp; ✦</span><span class="ticker-item" >Made for sunlit arrivals &nbsp; ✦</span><span class="ticker-item" >The island stays with you &nbsp; ✦</span><span class="ticker-item" >The island stays with you &nbsp; ✦</span><span class="ticker-item" >Aruba resortwear &nbsp; ✦</span><span class="ticker-item" >Made for sunlit arrivals &nbsp; ✦</span>
   </div>
