@@ -145,19 +145,18 @@
     var to = Math.max(from, landingY());
     var metrics = journey.scrollMetrics();
     var trackTop = window.scrollY - metrics.sectionScroll;
-    // Progress 0.85: the frame has turned cream.
-    var mid = Math.min(to, Math.max(from, trackTop + metrics.usableScroll * 0.85));
+    // Progress 0.8: the frame has just turned cream.
+    var mid = Math.min(to, Math.max(from, trackTop + metrics.usableScroll * 0.8));
     var vh = window.innerHeight || 800;
     var flashDuration = Math.min(2400, Math.max(1800, ((mid - from) / vh) * 1150));
     return animate(flashDuration, flashCurve, function (k) {
       scrollToY(from + (mid - from) * k);
     }).then(function (ok) {
       if (!ok) return false;
-      var landed = false;
-      return animate(850, exitCurve, function (k, t, remaining) {
+      // The cream is reached: the store's entrance starts now, while the page glides in.
+      announceLanding();
+      return animate(800, exitCurve, function (k) {
         scrollToY(mid + (to - mid) * k);
-        // The band starts drawing while the page is still settling.
-        if (!landed && remaining < 650) { landed = true; announceLanding(); }
       });
     });
   };
@@ -171,10 +170,19 @@
     if (journey.stopMobileInertia) journey.stopMobileInertia();
     var restore = function () { journey.mobileGestureGain = savedGain; };
 
-    var phase1 = animate(1900, flashCurve, function (k) {
-      journey.virtualSectionScroll = from + (end - from) * k;
-      journey.active = true;
-      if (!journey.raf) journey.raf = requestAnimationFrame(journey.tick);
+    var drive = function (a, b) {
+      return function (k) {
+        journey.virtualSectionScroll = a + (b - a) * k;
+        journey.active = true;
+        if (!journey.raf) journey.raf = requestAnimationFrame(journey.tick);
+      };
+    };
+    // Push and flash up to full white (progress 0.74), then cross the remaining
+    // all-cream stretch of the track in a quarter second.
+    var white = Math.max(from, end * 0.74);
+    var linear = function (x) { return x; };
+    var phase1 = animate(1500, flashCurve, drive(from, white)).then(function (ok) {
+      return ok ? animate(260, linear, drive(white, end)) : false;
     });
 
     return phase1.then(function (ok) {
