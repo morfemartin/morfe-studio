@@ -109,7 +109,8 @@
 <link rel="stylesheet" href="/arrivearuba-3d/journey/journey-organic.css?v=homepage-journey1">
 <script src="/arrivearuba-3d/journey/vendor/gsap.min.js" defer></script>
 <script src="/arrivearuba-3d/journey/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/arrivearuba-3d/journey/journey-organic.js?v=mobile-momentum-15" defer></script>
+<script src="/arrivearuba-3d/journey-organic.storefront.js?v=mobile-momentum-15" defer></script>
+<script src="/arrivearuba-3d/journey-autoplay.js" defer></script>
 <style>
   /* The store header stays on screen through the Journey, light over the sky and
      cream once the Journey has handed off — as in the 3D prototype's own header. */
@@ -117,6 +118,10 @@
   .template-index .site-header--overlay.is-scrolled { background: linear-gradient(to bottom, rgba(240,240,229,.42) 0%, rgba(240,240,229,.16) 54%, rgba(240,240,229,0) 100%); }
   .template-index .shopify-section-group-header-group { z-index: 100; }
   #shop > .shopify-section:first-child { position: relative; }
+  /* Phones land at the very end of the Journey: leave the header's height above the band. */
+  @media (max-width: 760px) {
+    html .aa-figma-hero + #shop { padding-top: 92px !important; }
+  }
 
   /* ── Handoff: overexposure flash instead of the misty descent ─────────────
      journey-organic.js writes the scroll progress of the Journey (0→1) to
@@ -250,9 +255,13 @@
       });
     }, { rootMargin: '0px 0px -6% 0px' });
 
+    // While the Journey plays by itself, the scene waits for its landing cue.
+    var landed = false;
+    document.addEventListener('aa:journey-landing', function () { landed = true; play(); });
     var played = false;
     var play = function () {
       if (played || !flashDone()) return;
+      if (window.__aaJourneyAutoplay && !landed) return;
       var anchor = band || scene[0];
       if (!onScreen(anchor)) return;
       played = true;
