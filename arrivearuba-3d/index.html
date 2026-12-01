@@ -131,8 +131,8 @@
      white settles into Cannoli Cream for the store (--aa-flash-cream). */
   .aa-figma-hero[data-journey-organic] {
     --aa-flash-exposure: clamp(0, calc((var(--aa-progress, 0) - 0.56) / 0.22), 1);
-    --aa-flash-white: clamp(0, calc((var(--aa-progress, 0) - 0.68) / 0.12), 1);
-    --aa-flash-cream: clamp(0, calc((var(--aa-progress, 0) - 0.84) / 0.12), 1);
+    --aa-flash-white: clamp(0, calc((var(--aa-progress, 0) - 0.66) / 0.10), 1);
+    --aa-flash-cream: clamp(0, calc((var(--aa-progress, 0) - 0.77) / 0.08), 1);
   }
   .aa-figma-hero[data-journey-organic][data-return-banner="true"] { --aa-flash-exposure: 0; --aa-flash-white: 0; --aa-flash-cream: 0; }
   .aa-figma-hero[data-journey-organic] .aa-cloud-descent { display: none !important; }
@@ -237,7 +237,7 @@
       if (!hero) return true;
       if (hero.getAttribute('data-return-banner') === 'true') return true;
       var progress = Number(hero.style.getPropertyValue('--aa-progress') || 0);
-      return progress >= 0.9 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+      return progress >= 0.85 || hero.getBoundingClientRect().bottom < window.innerHeight * 0.5;
     };
     var onScreen = function (el) {
       var rect = el.getBoundingClientRect();

@@ -136,16 +136,29 @@
   };
 
   // ── playback ───────────────────────────────────────────────────────────────
+  // Two beats: the push into the window and the flash (gathering speed), then a quick
+  // glide out of the white onto the store (releasing it). The white is a beat, not a wait.
+  var flashCurve = bezier(0.38, 0.1, 0.78, 0.82);
+  var exitCurve = bezier(0.22, 0.55, 0.28, 1);
   var playDesktop = function () {
     var from = window.scrollY;
     var to = Math.max(from, landingY());
-    var distance = Math.max(0, to - from);
+    var metrics = journey.scrollMetrics();
+    var trackTop = window.scrollY - metrics.sectionScroll;
+    // Progress 0.85: the frame has turned cream.
+    var mid = Math.min(to, Math.max(from, trackTop + metrics.usableScroll * 0.85));
     var vh = window.innerHeight || 800;
-    var duration = Math.min(5200, Math.max(3600, (distance / vh) * 1500));
-    var landed = false;
-    return animate(duration, journeyCurve, function (k, t, remaining) {
-      scrollToY(from + distance * k);
-      if (!landed && remaining < 520) { landed = true; announceLanding(); }
+    var flashDuration = Math.min(2400, Math.max(1800, ((mid - from) / vh) * 1150));
+    return animate(flashDuration, flashCurve, function (k) {
+      scrollToY(from + (mid - from) * k);
+    }).then(function (ok) {
+      if (!ok) return false;
+      var landed = false;
+      return animate(850, exitCurve, function (k, t, remaining) {
+        scrollToY(mid + (to - mid) * k);
+        // The band starts drawing while the page is still settling.
+        if (!landed && remaining < 650) { landed = true; announceLanding(); }
+      });
     });
   };
 
@@ -158,7 +171,7 @@
     if (journey.stopMobileInertia) journey.stopMobileInertia();
     var restore = function () { journey.mobileGestureGain = savedGain; };
 
-    var phase1 = animate(2900, journeyCurve, function (k) {
+    var phase1 = animate(1900, flashCurve, function (k) {
       journey.virtualSectionScroll = from + (end - from) * k;
       journey.active = true;
       if (!journey.raf) journey.raf = requestAnimationFrame(journey.tick);
