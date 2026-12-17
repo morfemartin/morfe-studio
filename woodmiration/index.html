@@ -164,6 +164,118 @@
   footer{border-top:1px solid var(--rule);padding:28px 0;font-size:12px;color:var(--faint)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+  /* mind map */
+  .mindmap{margin-top:56px}
+  .mindmap svg{width:100%;height:auto;display:block}
+  .mindmap svg .t{font-family:var(--serif);font-size:23px;fill:var(--ink)}
+  .mindmap svg .s{font-family:var(--sans);font-size:13px;fill:var(--soft)}
+  .mindmap svg .chip{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;fill:var(--paper)}
+  .mindmap svg .node{fill:var(--paper);stroke:var(--rule)}
+  .mindmap svg .link{fill:none;stroke:var(--oak);stroke-width:1.4;stroke-dasharray:4 5}
+  .mm-list{display:none;gap:12px;margin-top:40px}
+  .mm-list div{background:var(--paper);padding:16px 18px;border-left:3px solid var(--oak)}
+  .mm-list b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;line-height:1.2}
+  .mm-list span{font-size:14px;color:var(--soft)}
+  .mm-list em{font-style:normal;font-size:10px;letter-spacing:.16em;color:var(--oak);display:block;margin-bottom:4px}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--soft)}
+  .legend i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+  @media (max-width:760px){.mindmap svg{display:none}.mm-list{display:grid}}
+
+  /* before / after */
+  .ba{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);margin-top:56px;align-items:start}
+  .today{background:var(--paper);padding:clamp(24px,3vw,36px);display:grid;gap:18px}
+  .today .menu{display:flex;flex-wrap:wrap;gap:6px}
+  .today .menu span{font-size:12px;border:1px solid var(--rule);padding:5px 9px;color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(168,124,79,.6)}
+  .today .stat{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline}
+  .today .stat b{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;color:var(--oak)}
+  .today .stat span{font-size:14px;color:var(--soft)}
+  .today code{font-size:12px;background:var(--cream);padding:2px 6px}
+  .browser{background:var(--paper);box-shadow:0 30px 70px -35px rgba(43,42,38,.45);border:1px solid var(--rule)}
+  .browser .top{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid var(--rule);background:var(--cream)}
+  .browser .top i{width:9px;height:9px;border-radius:50%;background:#cdbfa8}
+  .browser .top span{margin-left:14px;font-size:11px;color:var(--faint);background:var(--paper);padding:3px 14px;border-radius:10px}
+  .site-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:12px}
+  .site-nav img{height:30px;width:auto}
+  .site-nav ul{display:flex;gap:16px;list-style:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+  .site-hero{position:relative;aspect-ratio:16/7;overflow:hidden}
+  .site-hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .site-hero div{position:absolute;left:24px;bottom:22px;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+  .site-hero b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.6vw,32px);display:block;line-height:1.05}
+  .site-hero small{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .site-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 22px 22px}
+  .site-tiles div{display:grid;gap:6px}
+  .site-tiles img{aspect-ratio:1;object-fit:cover;width:100%}
+  .site-tiles span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .ba-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--oak);margin-bottom:12px;display:block}
+  @media (max-width:860px){.ba{grid-template-columns:1fr}.site-nav ul{display:none}}
+
+  /* one painting many sales */
+  .many{display:grid;grid-template-columns:auto auto 1fr;gap:clamp(18px,3vw,40px);align-items:center;margin-top:56px}
+  .orig{width:170px;display:grid;gap:10px;text-align:center}
+  .orig img{aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 18px 40px -22px rgba(43,42,38,.5)}
+  .orig span,.copies span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .arrow{font-family:var(--serif);font-size:42px;color:var(--oak)}
+  .copies{display:grid;gap:10px}
+  .copies .row{display:flex;gap:10px;flex-wrap:wrap}
+  .copies img{width:clamp(54px,6vw,78px);aspect-ratio:4/5;object-fit:cover;opacity:.95}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:64px;counter-reset:f}
+  .flow div{position:relative;padding:0 14px 0 0;display:grid;gap:8px;align-content:start}
+  .flow div::before{counter-increment:f;content:counter(f);width:42px;height:42px;border-radius:50%;border:1px solid var(--oak);display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:var(--oak);background:var(--bone)}
+  .flow div::after{content:"";position:absolute;top:21px;left:46px;right:4px;height:1px;background:var(--oak);opacity:.5}
+  .flow div:last-child::after{display:none}
+  .flow b{font-weight:500;font-size:15px}
+  .flow span{font-size:13.5px;color:var(--soft)}
+  .who{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--oak)!important}
+  .note{margin-top:34px;display:inline-block;background:var(--moss);color:var(--paper);padding:10px 16px;font-size:13.5px}
+  @media (max-width:860px){.many{grid-template-columns:1fr;justify-items:start}.arrow{transform:rotate(90deg)}.flow{grid-template-columns:1fr;gap:22px}.flow div::after{display:none}}
+
+  /* gantt */
+  .gantt{margin-top:48px;background:var(--bone);padding:clamp(20px,3vw,32px);overflow-x:auto}
+  .g{display:grid;grid-template-columns:150px repeat(8,minmax(64px,1fr));row-gap:10px;min-width:760px;align-items:center}
+  .g .h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border-left:1px solid var(--rule);padding-left:8px}
+  .g .l{font-size:13.5px;color:var(--ink)}
+  .g .b{height:26px;display:flex;align-items:center;padding-left:10px;font-size:11px;color:var(--paper);letter-spacing:.06em}
+  .g .b.m1{background:var(--oak)} .g .b.m2{background:#b9925f} .g .b.m3{background:var(--moss)} .g .b.m4{background:#4f5339}
+  .g .b.fl{background:repeating-linear-gradient(135deg,var(--sky) 0 6px,var(--cream) 6px 12px);color:var(--ink)}
+  .gnote{font-size:12px;color:var(--faint);margin-top:14px}
+
+  /* studio care cycle */
+  .care{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
+  .cycle{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+  .cycle div{background:var(--paper);padding:22px;display:grid;gap:6px;align-content:start;min-height:150px}
+  .cycle em{font-style:normal;font-family:var(--serif);font-size:30px;color:var(--oak);line-height:1}
+  .cycle b{font-weight:500}
+  .cycle span{font-size:14px;color:var(--soft)}
+  .cycle .who{margin-top:auto}
+  .cycle-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+  .calc{background:var(--ink);color:var(--paper);padding:clamp(24px,3vw,36px);display:grid;gap:16px}
+  .calc .eyebrow{color:#a9a294}
+  .calc label{font-size:14px;color:#cfc8ba;display:flex;justify-content:space-between}
+  .calc output{font-family:var(--serif);font-size:22px;color:var(--paper)}
+  .calc input[type=range]{width:100%;accent-color:var(--sky)}
+  .calc .tot{font-family:var(--serif);font-size:56px;line-height:1}
+  .calc .tot small{display:block;font-family:var(--sans);font-size:12px;color:#a9a294;margin-top:8px}
+  .calc .pips{display:flex;gap:5px;flex-wrap:wrap}
+  .calc .pips i{width:22px;height:28px;background:var(--sky)}
+  .calc .pips i.x{background:var(--oak)}
+  .calc ul{list-style:none;display:grid;gap:6px;font-size:13.5px;color:#cfc8ba;border-top:1px solid #45433d;padding-top:16px}
+  @media (max-width:860px){.care{grid-template-columns:1fr}}
+  @media (max-width:520px){.cycle{grid-template-columns:1fr}.cycle-center{display:none}.cycle div:nth-child(3){order:4}}
+
+  /* references */
+  .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,32px);margin-top:48px}
+  .refc{display:grid;gap:14px;align-content:start;text-decoration:none}
+  .refc .shot{aspect-ratio:16/10;overflow:hidden;background:var(--cream);border:1px solid var(--rule)}
+  .refc .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s ease}
+  .refc:hover .shot img{transform:scale(1.03)}
+  .refc .kind{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oak)}
+  .refc p{font-size:14.5px;color:var(--soft)}
+  .refc .go{font-size:13px;border-bottom:1px solid var(--ink);justify-self:start}
+  .vrp{display:grid;place-items:center;height:100%;padding:24px;text-align:center;gap:10px;background:var(--cream)}
+  .vrp b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+  .vrp ol{list-style:none;display:grid;gap:6px;font-size:12.5px;color:var(--soft)}
+  @media (max-width:900px){.refs{grid-template-columns:1fr;max-width:560px}}
+
   /* reveal */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -180,10 +292,11 @@
       <div class="mm"><img src="morfe-logo.svg" alt="Morfe" width="83" height="14"><span>Maison</span></div>
     </div>
     <nav>
-      <a href="#vision">Vision</a>
-      <a href="#changes">First changes</a>
+      <a href="#plan">The plan</a>
+      <a href="#prints">Business model</a>
       <a href="#roadmap">Roadmap</a>
-      <a href="#after">After launch</a>
+      <a href="#after">Studio Care</a>
+      <a href="#refs">Our work</a>
     </nav>
   </div>
 </header>
@@ -231,8 +344,48 @@
     </div>
   </section>
 
+  <!-- PLAN AT A GLANCE -->
+  <section id="plan">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">The plan at a glance</span>
+        <h2 style="margin-top:16px">Everything connects to <em>one gallery.</em></h2>
+        <p class="lead" style="margin-top:18px">Today your festivals, your originals and your prints live apart. This is the system we’d build so each one feeds the others, and which milestone delivers each part.</p>
+      </div>
+      <div class="mindmap rv">
+        <svg viewBox="0 0 1100 640" role="img" aria-label="Map of the proposed system: a central online gallery connected to identity, festival bridge, originals and archive, collectors list, premium reproductions, print on demand, view on your wall, SEO, and monthly Studio Care">
+<path class="link" d="M330 95 C 410 95 400 320 432 320"/>
+<path class="link" d="M330 245 C 410 245 400 320 432 320"/>
+<path class="link" d="M330 395 C 410 395 400 320 432 320"/>
+<path class="link" d="M330 545 C 410 545 400 320 432 320"/>
+<path class="link" d="M770 95 C 690 95 700 320 668 320"/>
+<path class="link" d="M770 245 C 690 245 700 320 668 320"/>
+<path class="link" d="M770 395 C 690 395 700 320 668 320"/>
+<path class="link" d="M770 545 C 690 545 700 320 668 320"/>
+<g><rect class="node" x="30" y="43" width="300" height="104"/><rect x="50" y="57" width="40" height="19" fill="#a87c4f"/><text class="chip" x="70" y="70.5" text-anchor="middle">M1</text><text class="t" x="50" y="103">New identity</text><text class="s" x="50" y="127">Palette, type, homepage, 4-item menu</text></g>
+<g><rect class="node" x="30" y="193" width="300" height="104"/><rect x="50" y="207" width="40" height="19" fill="#b9925f"/><text class="chip" x="70" y="220.5" text-anchor="middle">M2</text><text class="t" x="50" y="253">Festival bridge</text><text class="s" x="50" y="277">A QR + landing page for every piece</text></g>
+<g><rect class="node" x="30" y="343" width="300" height="104"/><rect x="50" y="357" width="40" height="19" fill="#6b6f4e"/><text class="chip" x="70" y="370.5" text-anchor="middle">M3</text><text class="t" x="50" y="403">Originals & archive</text><text class="s" x="50" y="427">Premium collection, sold works linked</text></g>
+<g><rect class="node" x="30" y="493" width="300" height="104"/><rect x="50" y="507" width="40" height="19" fill="#8f8a7f"/><text class="chip" x="70" y="520.5" text-anchor="middle">M5</text><text class="t" x="50" y="553">Collectors’ list</text><text class="s" x="50" y="577">Email templates you send yourself</text></g>
+<g><rect class="node" x="770" y="43" width="300" height="104"/><rect x="790" y="57" width="40" height="19" fill="#6b6f4e"/><text class="chip" x="810" y="70.5" text-anchor="middle">M3</text><text class="t" x="790" y="103">Premium reproductions</text><text class="s" x="790" y="127">Canvas in up to 3 sizes, mockups</text></g>
+<g><rect class="node" x="770" y="193" width="300" height="104"/><rect x="790" y="207" width="40" height="19" fill="#4f5339"/><text class="chip" x="810" y="220.5" text-anchor="middle">M4</text><text class="t" x="790" y="253">Print on demand</text><text class="s" x="790" y="277">FinerWorks prints and ships for you</text></g>
+<g><rect class="node" x="770" y="343" width="300" height="104"/><rect x="790" y="357" width="40" height="19" fill="#4f5339"/><text class="chip" x="810" y="370.5" text-anchor="middle">M4</text><text class="t" x="790" y="403">View on your wall</text><text class="s" x="790" y="427">Augmented reality on their phone</text></g>
+<g><rect class="node" x="770" y="493" width="300" height="104"/><rect x="790" y="507" width="40" height="19" fill="#4f5339"/><text class="chip" x="810" y="520.5" text-anchor="middle">M4</text><text class="t" x="790" y="553">Found on Google</text><text class="s" x="790" y="577">SEO, clean URLs, sales tracking</text></g>
+<path class="link" d="M550 438 L550 568"/>
+<circle cx="550" cy="320" r="118" fill="#2b2a26"/>
+<text x="550" y="282" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:10.5px;letter-spacing:.24em;fill:#d9c4a3">WOODMIRATION</text>
+<text x="550" y="326" text-anchor="middle" style="font-family:'Cormorant Garamond',serif;font-size:36px;fill:#fbf8f2">Your online</text>
+<text x="550" y="364" text-anchor="middle" style="font-family:'Cormorant Garamond',serif;font-size:36px;font-style:italic;fill:#d9c4a3">gallery</text>
+<rect x="390" y="568" width="320" height="50" rx="25" fill="#fbf8f2" stroke="#2b2a26"/>
+<text x="550" y="599" text-anchor="middle" style="font-family:Inter,sans-serif;font-size:13.5px;fill:#2b2a26">Studio Care · 3 new pieces every month</text>
+</svg>
+        <div class="mm-list"><div><em>M1</em><b>New identity</b><span>Palette, type, homepage, 4-item menu</span></div><div><em>M2</em><b>Festival bridge</b><span>A QR + landing page for every piece</span></div><div><em>M3</em><b>Originals & archive</b><span>Premium collection, sold works linked</span></div><div><em>M5</em><b>Collectors’ list</b><span>Email templates you send yourself</span></div><div><em>M3</em><b>Premium reproductions</b><span>Canvas in up to 3 sizes, mockups</span></div><div><em>M4</em><b>Print on demand</b><span>FinerWorks prints and ships for you</span></div><div><em>M4</em><b>View on your wall</b><span>Augmented reality on their phone</span></div><div><em>M4</em><b>Found on Google</b><span>SEO, clean URLs, sales tracking</span></div><div><em>MONTHLY</em><b>Studio Care</b><span>3 new pieces published every month</span></div></div>
+        <div class="legend"><span><i style="background:#a87c4f"></i>M1 The New Mary</span><span><i style="background:#b9925f"></i>M2 Florida</span><span><i style="background:#6b6f4e"></i>M3 One piece, many sales</span><span><i style="background:#4f5339"></i>M4 AR, FinerWorks, SEO</span><span><i style="background:#8f8a7f"></i>M5 Email (optional)</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- THREE CHANGES -->
-  <section id="changes">
+  <section id="changes" class="bg-paper">
     <div class="wrap">
       <div class="rv">
         <span class="eyebrow">Where we’d start</span>
@@ -267,6 +420,37 @@
     </div>
   </section>
 
+  <!-- BEFORE / AFTER -->
+  <section id="identity">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">Milestone 1 · The New Mary</span>
+        <h2 style="margin-top:16px">From ten menu items <em>to a gallery.</em></h2>
+      </div>
+      <div class="ba">
+        <div class="today rv">
+          <span class="ba-label">Today</span>
+          <div class="menu"><span>Prints</span><span>Cards</span><span>Originals</span><span>Hand painted cards</span><span>Wood Art</span><span>All Collections</span><span>About me</span><span>Custom Order</span><span>Available</span><span>Calendar</span></div>
+          <div class="stat"><b>10</b><span>menu items competing for attention</span><b>≈30</b><span>collections, sold and available mixed</span></div>
+          <span style="font-size:13.5px;color:var(--soft)">Plus misspelled addresses like <code>/availble</code> and <code>/pribt</code>, which is how search engines see your store.</span>
+        </div>
+        <div class="rv">
+          <span class="ba-label">After Milestone 1 · concept</span>
+          <div class="browser" aria-label="Concept of the new Woodmiration homepage">
+            <div class="top"><i></i><i></i><i></i><span>woodmiration.com</span></div>
+            <div class="site-nav"><img src="woodmiration-logo.png" alt="Woodmiration"><ul><li>Originals</li><li>Prints &amp; Canvas</li><li>Wood Landscapes</li><li>Exhibitions</li></ul></div>
+            <div class="site-hero"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_C2FB4C96-FA5D-405C-80D5-94A15BD922CC.jpg?width=1400" alt="" loading="lazy"><div><small>Original landscape paintings</small><b>Quiet places,<br>painted by hand.</b></div></div>
+            <div class="site-tiles">
+              <div><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_50AAAEBD-7D56-47E3-9289-BE62C4A12165.jpg?width=400" alt="" loading="lazy"><span>Originals</span></div>
+              <div><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=400" alt="" loading="lazy"><span>Prints &amp; Canvas</span></div>
+              <div><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/IMG_2189.jpg?width=400" alt="" loading="lazy"><span>Wood Landscapes</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- JOURNEY -->
   <section class="bg-paper">
     <div class="wrap journey">
@@ -296,14 +480,43 @@
     </div>
   </section>
 
+  <!-- ONE PAINTING MANY SALES -->
+  <section id="prints">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">Milestones 3 and 4 · The business model</span>
+        <h2 style="margin-top:16px">An original sells once. <em>Its prints keep selling.</em></h2>
+        <p class="lead" style="margin-top:18px">Every original you paint can become premium canvas and prints in several sizes, printed and shipped by FinerWorks only when someone orders. No inventory, no trips to the post office.</p>
+      </div>
+      <div class="many rv">
+        <div class="orig"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=500" alt="Evening Pasture" loading="lazy"><span>1 original · sold once</span></div>
+        <div class="arrow">→</div>
+        <div class="copies">
+          <div class="row"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:54px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:62px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:70px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:78px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:62px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:70px"><img src="https://cdn.shopify.com/s/files/1/0672/4829/2148/files/Smartist_11FE6892-5285-49E9-A52C-B16A4786E743.jpg?width=200" alt="" loading="lazy" style="width:54px"></div>
+          <span>Canvas and prints in up to 3 sizes · sold again and again</span>
+        </div>
+      </div>
+      <div class="flow rv">
+        <div><span class="who">Collector</span><b>Orders a print</b><span>On the website, or from a QR code at your booth.</span></div>
+        <div><span class="who">Shopify</span><b>Takes the payment</b><span>And sends the order automatically.</span></div>
+        <div><span class="who">FinerWorks</span><b>Prints and ships</b><span>Museum-quality, straight to the collector’s door.</span></div>
+        <div><span class="who">Automatic</span><b>Tracking is sent</b><span>The collector follows the package.</span></div>
+        <div><span class="who">You</span><b>Get paid</b><span>While you’re painting the next piece.</span></div>
+      </div>
+      <span class="note rv">We test the whole loop with one real order before turning it on for every piece.</span>
+    </div>
+  </section>
+
   <!-- ROADMAP -->
-  <section id="roadmap">
+  <section id="roadmap" class="bg-paper">
     <div class="wrap">
       <div class="rv">
         <span class="eyebrow">The roadmap</span>
         <h2 style="margin-top:16px">Four milestones. <em>All 16 points you asked for.</em></h2>
         <p class="lead" style="margin-top:18px">Each milestone stands on its own and you approve them one at a time. The first one fits within your posted budget and doesn’t commit you to anything else.</p>
       </div>
+
+      <div class="gantt rv"><div class="g"><span></span><span class="h">Dec 15</span><span class="h">Dec 22</span><span class="h">Dec 29</span><span class="h">Jan 5</span><span class="h">Jan 12</span><span class="h">Jan 19</span><span class="h">Jan 26</span><span class="h">Feb 2</span><span class="l">01 The New Mary</span><span class="b m1" style="grid-column:2/5">Ready before Dec 31</span><span style="grid-column:5/10"></span><span class="l">02 Florida</span><span style="grid-column:2/5"></span><span class="b m2" style="grid-column:5/6">Booth-ready</span><span style="grid-column:6/10"></span><span class="l">03 One piece, many sales</span><span style="grid-column:2/5"></span><span class="b m3" style="grid-column:5/8"></span><span style="grid-column:8/10"></span><span class="l">04 AR, FinerWorks, SEO</span><span style="grid-column:2/7"></span><span class="b m4" style="grid-column:7/10">Phase 1 complete</span><span class="l">Florida festivals</span><span style="grid-column:2/5"></span><span class="b fl" style="grid-column:5/10">January to March →</span></div><p class="gnote">Indicative calendar if we start this week. Each milestone begins once you approve the previous one; FinerWorks lead times may move Milestone 4.</p></div>
 
       <div class="roadmap">
         <article class="ms rv">
@@ -430,32 +643,79 @@
         <h2 style="margin-top:16px">Paint, photograph, <em>upload to Dropbox.</em></h2>
         <p class="lead" style="margin-top:18px">Your ideal workflow fits perfectly with the way we work. We take care of the rest.</p>
       </div>
-      <div class="after">
-        <div class="card rv">
-          <span class="eyebrow">Studio Care</span>
-          <div class="price">$100<small>per month · month to month</small></div>
+      <div class="care">
+        <div class="cycle rv">
+          <div><em>1</em><b>You paint and photograph</b><span>Phone photos are fine. Add a line or two about the piece if you like.</span><span class="who">You · whenever you want</span></div>
+          <div><em>2</em><b>Drop it in our shared folder</b><span>One Dropbox folder per piece. That’s your only task.</span><span class="who">You · 5 minutes</span></div>
+          <div><em>4</em><b>Monthly report</b><span>What sold, what people looked at most, what to publish next.</span><span class="who">Us · end of each month</span></div>
+          <div><em>3</em><b>We publish it</b><span>Photos edited, interior mockup, description in your voice, SEO, prints set up.</span><span class="who">Us · within a few days</span></div>
+          <span class="cycle-center">Every<br>month</span>
+        </div>
+        <div class="calc rv">
+          <span class="eyebrow">Studio Care · how the fee works</span>
+          <label for="pieces">New pieces this month <output id="pout">3</output></label>
+          <input id="pieces" type="range" min="0" max="10" value="3">
+          <div class="pips" id="pips" aria-hidden="true"></div>
+          <div class="tot" id="tot">$100<small>3 pieces included</small></div>
           <ul>
-            <li>Up to three new pieces published each month from your Dropbox</li>
-            <li>Photos, template-based mockup, description and SEO</li>
-            <li>$20 for each additional piece</li>
-            <li>Inventory kept up to date and a short monthly report</li>
+            <li>$100 a month includes up to 3 new pieces</li>
+            <li>Each additional piece: $20</li>
+            <li>Inventory kept up to date, short monthly report</li>
+            <li>Month to month: pause or cancel anytime</li>
           </ul>
         </div>
+      </div>
+
+      <div class="after" style="grid-template-columns:1fr">
         <div class="card rv">
-          <span class="eyebrow">Growing together</span>
+          <span class="eyebrow">Growing together · open to discussion</span>
           <h3>We earn more only when you sell more</h3>
           <ul>
             <li>A small commission on print and canvas sales made through the website, starting once all phases are complete</li>
             <li>A fixed bonus if every piece in your Florida exhibition sells, counting sales closed through the website</li>
           </ul>
-          <p>Both open to discussion, and never on what you already sell on your own at festivals.</p>
+          <p>Never on what you already sell on your own at festivals.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- REFERENCES -->
+  <section id="refs" class="bg-paper">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">References &amp; our work</span>
+        <h2 style="margin-top:16px">Where this comes from, <em>and who builds it.</em></h2>
+      </div>
+      <div class="refs">
+        <a class="refc rv" href="https://www.victoriarosepark.com" target="_blank" rel="noopener">
+          <div class="shot"><div class="vrp"><span class="eyebrow">The reference</span><b>Victoria Rose Park</b><ol><li>01 · Paintings shown in real rooms</li><li>02 · Few, clear collections</li><li>03 · Original or reproduction, side by side</li></ol></div></div>
+          <span class="kind">Reference · artist’s store</span>
+          <p>The feeling we want for Woodmiration: an artist’s gallery first, a store second. We take the principles, not the look: your site keeps your identity.</p>
+          <span class="go">Visit victoriarosepark.com</span>
+        </a>
+        <a class="refc rv" href="https://morfe.studio/arrivearuba/" target="_blank" rel="noopener">
+          <div class="shot"><img src="refs/arrive-aruba.jpg" alt="Arrive Aruba homepage designed and coded by Morfe Maison" loading="lazy"></div>
+          <span class="kind">Our work · Shopify, art direction, code</span>
+          <p>A Shopify store we designed and coded from scratch: custom theme, animations and a 3D journey. The same engineering we’d bring to your store.</p>
+          <span class="go">See Arrive Aruba</span>
+        </a>
+        <a class="refc rv" href="https://moderndaydream.com/products/custom-moments-portrait-copy" target="_blank" rel="noopener">
+          <div class="shot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper)">
+            <img src="https://cdn.shopify.com/s/files/1/0786/6731/7473/files/sflngh3aqxeqevyulclc.webp?width=500" alt="Original painting by Martín Morfe" loading="lazy">
+            <img src="https://cdn.shopify.com/s/files/1/0786/6731/7473/files/goiep1iufbqpzusm80gc.webp?width=500" alt="The same painting as a framed print" loading="lazy">
+            <img src="https://cdn.shopify.com/s/files/1/0786/6731/7473/files/jqchoavjh08k8qz5prt6.webp?width=500" alt="Framed print mockup" loading="lazy">
+          </div>
+          <span class="kind">Our work · paintings made for reproduction</span>
+          <p>Paintings I created to be sold as originals and as framed prints, with the mockups that sell them. The same original-to-print path we propose for you.</p>
+          <span class="go">See Modern Daydream</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- CLOSE -->
-  <section class="close bg-paper">
+  <section class="close">
     <div class="wrap rv">
       <h2>You create the art. <em>We take care of everything between your studio and the collector’s wall.</em></h2>
       <div class="sig">
@@ -476,6 +736,9 @@
 <script>
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  const r=document.getElementById('pieces'),po=document.getElementById('pout'),pp=document.getElementById('pips'),tt=document.getElementById('tot');
+  function upd(){const n=+r.value,extra=Math.max(0,n-3),t=100+extra*20;po.textContent=n;pp.innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i>=3?'x':'')+'"></i>').join('');tt.innerHTML='$'+t+'<small>'+(extra?'3 included + '+extra+' extra × $20':'Up to 3 pieces included')+'</small>';}
+  r.addEventListener('input',upd);upd();
 </script>
 </body>
 </html>
