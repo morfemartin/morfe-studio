@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>MORFE</title>
+<style id="e">
+* { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 34px; padding: 24px; background: #6B1BE3; color: #fff; font: 700 18px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; text-align: center; }
+svg { width: 234px; height: 39px; color: #F137FC; }
+form { display: grid; gap: 14px; width: min(340px, 88vw); }
+input { font: 700 18px ui-monospace, Menlo, monospace; text-align: center; padding: 15px 10px; border: 4px solid #000; background: #fff; color: #000; border-radius: 0; width: 100%; }
+button { font: inherit; padding: 15px; border: 4px solid #000; border-bottom-width: 9px; background: #FCF521; color: #6B1BE3; border-radius: 0; cursor: pointer; }
+input:focus-visible, button:focus-visible { outline: 4px solid #F137FC; }
+#barra { width: min(340px, 88vw); height: 22px; border: 4px solid #000; background: #fff; } #barra i { display: block; height: 100%; width: 0; background: #F137FC; }
+#aviso { min-height: 1.4em; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 13" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="MORFE"><path d="M0 0h5v1h-5zM14 0h5v1h-5zM2 1h3v1h-3zM14 1h3v1h-3zM2 2h4v1h-4zM13 2h4v1h-4zM2 3h2v1h-2zM5 3h2v1h-2zM12 3h2v1h-2zM15 3h2v1h-2zM2 4h2v1h-2zM6 4h2v1h-2zM11 4h2v1h-2zM15 4h2v1h-2zM2 5h2v1h-2zM7 5h2v1h-2zM10 5h2v1h-2zM15 5h2v1h-2zM2 6h2v1h-2zM8 6h3v1h-3zM15 6h2v1h-2zM0 7h6v1h-6zM9 7h1v1h-1zM13 7h6v1h-6zM0 8h6v1h-6zM13 8h6v1h-6zM24 0h7v1h-7zM22 1h3v1h-3zM30 1h3v1h-3zM21 2h2v1h-2zM32 2h2v1h-2zM21 3h2v1h-2zM32 3h2v1h-2zM21 4h2v1h-2zM32 4h2v1h-2zM21 5h2v1h-2zM32 5h2v1h-2zM21 6h2v1h-2zM32 6h2v1h-2zM22 7h3v1h-3zM30 7h3v1h-3zM24 8h7v1h-7zM36 0h11v1h-11zM38 1h2v1h-2zM45 1h3v1h-3zM38 2h2v1h-2zM46 2h2v1h-2zM38 3h2v1h-2zM45 3h3v1h-3zM38 4h9v1h-9zM38 5h2v1h-2zM43 5h2v1h-2zM38 6h2v1h-2zM44 6h2v1h-2zM36 7h6v1h-6zM45 7h2v1h-2zM36 8h6v1h-6zM46 8h2v1h-2zM47 9h2v1h-2zM48 10h2v1h-2zM58 10h2v1h-2zM49 11h3v1h-3zM56 11h3v1h-3zM51 12h6v1h-6zM50 0h13v1h-13zM52 1h2v1h-2zM61 1h2v1h-2zM52 2h2v1h-2zM58 2h1v1h-1zM61 2h2v1h-2zM52 3h2v1h-2zM58 3h1v1h-1zM52 4h7v1h-7zM52 5h2v1h-2zM58 5h1v1h-1zM52 6h2v1h-2zM58 6h1v1h-1zM50 7h6v1h-6zM50 8h6v1h-6zM65 0h13v1h-13zM67 1h2v1h-2zM76 1h2v1h-2zM67 2h2v1h-2zM73 2h1v1h-1zM76 2h2v1h-2zM67 3h2v1h-2zM73 3h1v1h-1zM67 4h7v1h-7zM67 5h2v1h-2zM73 5h1v1h-1zM67 6h2v1h-2zM73 6h1v1h-1zM76 6h2v1h-2zM67 7h2v1h-2zM76 7h2v1h-2zM65 8h13v1h-13z"/></svg>
+<form id="f" hidden><label for="k">Escribe tu clave</label><input id="k" name="password" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required><button>Entrar</button></form>
+<div id="barra" hidden><i></i></div>
+<p id="aviso" role="status"></p>
+<script>
+(() => {
+  const SAL = "yavemcHZlF+9FCgbUYiEXw==", VUELTAS = 600000, LISTA = "a10fbd018aafd5ce1215975e", PAGINA = "entregas.html", GUARDA = "morfe-" + SAL, ABIERTA = "";
+  const $ = s => document.querySelector(s), sub = crypto.subtle, f = $("#f"), k = $("#k"), aviso = $("#aviso"), barra = $("#barra");
+  const de64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let llave, lista;
+  const importar = b => sub.importKey("raw", b, "AES-GCM", false, ["decrypt"]);
+  async function traer(id) {
+    for (let i = 0; ; i++) try {
+      const r = await fetch("f/" + id + ".bin"); if (!r.ok) throw Error(r.status);
+      return await r.arrayBuffer();
+    } catch (e) { if (i === 3) throw Error("red"); await new Promise(z => setTimeout(z, 500 << i)); }
+  }
+  const abrir = async id => { const b = await traer(id); return sub.decrypt({ name: "AES-GCM", iv: new Uint8Array(b, 0, 12), additionalData: new TextEncoder().encode(id) }, llave, new Uint8Array(b, 12)); };
+  const texto = async ruta => new TextDecoder().decode(await abrir(lista[ruta][0]));
+  const urls = {}, url = ruta => urls[ruta] ??= abrir(lista[ruta][0]).then(b => URL.createObjectURL(new Blob([b], { type: lista[ruta][1] })), e => { delete urls[ruta]; throw e; });
+
+  async function entrar() {
+    f.hidden = true; barra.hidden = false; aviso.textContent = "Cargando...";
+    lista = JSON.parse(new TextDecoder().decode(await abrir(LISTA)));
+    const doc = new DOMParser().parseFromString(await texto(PAGINA), "text/html");
+    const hojas = [...doc.querySelectorAll("link[rel=stylesheet]")].map(l => l.getAttribute("href"));
+    const guiones = [...doc.querySelectorAll("script[src]")].map(s => { const r = s.getAttribute("src"); s.remove(); return r; });
+    // piezas: los videos sin precarga se traen al final, con la página ya visible
+    const antes = [], despues = [];
+    doc.querySelectorAll("[src],[poster]").forEach(e => ["src", "poster"].forEach(a => {
+      const r = e.getAttribute(a); if (!lista[r]) return;
+      e.removeAttribute(a); (a === "src" && e.preload === "none" ? despues : antes).push([e, a, r]); }));
+    doc.querySelectorAll("a[href]").forEach(a => { const r = a.getAttribute("href"); if (lista[r] && a.hasAttribute("download")) { a.setAttribute("href", "#"); a.dataset.archivo = r; } });
+    let hechas = 0, i = 0;
+    const poner = async cola => { while (i < cola.length) { const [e, a, r] = cola[i++]; e.setAttribute(a, await url(r)); barra.firstElementChild.style.width = 100 * ++hechas / antes.length + "%"; } };
+    let css = (await Promise.all(hojas.map(texto))).join("\n");
+    for (const m of new Set([...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1]))) if (lista[m]) css = css.replaceAll(`url(${m})`, `url(${await url(m)})`);
+    const js = await Promise.all(guiones.map(texto));
+    await Promise.all(Array.from({ length: 8 }, () => poner(antes)));
+    $("#e").textContent = css; document.title = doc.title;
+    document.body.replaceWith(document.adoptNode(doc.body));
+    document.querySelectorAll("video[src]").forEach(v => v.load());  // lo cargado fuera de la página se rechaza
+    js.forEach(t => { const s = document.createElement("script"); s.textContent = t; document.body.append(s); });
+    if (location.hash.length > 1) { const d = document.getElementById(location.hash.slice(1)); d && d.scrollIntoView(); }
+    document.addEventListener("click", async e => {
+      const a = e.target.closest("[data-archivo]"); if (!a) return;
+      e.preventDefault(); if (a.ariaBusy) return;
+      a.ariaBusy = "true"; a.style.opacity = .5;
+      try { const l = document.createElement("a"); l.href = await url(a.dataset.archivo); l.download = a.download; document.body.append(l); l.click(); l.remove(); }
+      catch { alert("No se pudo descargar. Revisa tu internet y toca otra vez."); }
+      a.ariaBusy = null; a.style.opacity = "";
+    });
+    for (const [e, a, r] of despues) url(r).then(u => e.setAttribute(a, u)).catch(() => {});
+  }
+  const fallo = t => { barra.hidden = true; f.hidden = false; aviso.textContent = t; k.focus(); };
+  if (ABIERTA) { k.remove(); $("label").remove(); $("#f button").textContent = "Reintentar"; k.focus = () => {}; }
+  async function probar(bytes) {
+    llave = await importar(bytes);
+    try { await entrar(); return true; } catch (e) {
+      if (e.name === "OperationError") { sessionStorage.removeItem(GUARDA); fallo("Esa clave no es. Prueba otra vez."); }
+      else { console.error(e); fallo("No cargó. Revisa tu internet y entra otra vez."); }
+    }
+  }
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); f.hidden = true; aviso.textContent = "Abriendo...";
+    if (ABIERTA) return probar(de64(ABIERTA));
+    const base = await sub.importKey("raw", new TextEncoder().encode(k.value.toUpperCase().replace(/[^A-Z0-9]/g, "")), "PBKDF2", false, ["deriveBits"]);
+    const bits = new Uint8Array(await sub.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: de64(SAL), iterations: VUELTAS }, base, 256));
+    if (await probar(bits)) sessionStorage.setItem(GUARDA, btoa(String.fromCharCode(...bits)));  // dura hasta cerrar la pestaña
+  });
+  const g = sessionStorage.getItem(GUARDA); if (ABIERTA) probar(de64(ABIERTA)); else if (g) probar(de64(g)); else { f.hidden = false; k.focus(); }
+})();
+</script>
+</body>
+</html>
